@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EA COUTURE - Coupe comme un Pro</title>
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif}
+.top{padding:18px;text-align:center;border-bottom:2px solid #FFD700}
+.top h1{color:#FFD700;margin:0;font-size:28px;letter-spacing:2px}
+.top p{color:#ccc;margin:5px 0 0;font-size:13px}
+.search{margin:15px;background:#1a1a1a;border:1px solid #FFD700;border-radius:12px;padding:12px;display:flex;gap:8px}
+.search input{flex:1;background:transparent;border:none;color:#fff;outline:none;font-size:15px}
+.search button{background:#FFD700;border:none;border-radius:8px;padding:8px 12px;font-weight:bold}
+.card{margin:12px 15px;background:#1a1a1a;border-radius:16px;padding:18px;border-left:5px solid #FFD700}
+.card h2{margin:0 0 5px;color:#FFD700;font-size:19px}
+.card p{margin:0;color:#ccc;font-size:14px}
+.btn{width:100%;background:#FFD700;color:#000;border:none;padding:15px;border-radius:12px;font-size:16px;font-weight:bold;margin-top:12px}
+.inputs{margin:15px;background:#111;padding:15px;border-radius:12px}
+.inputs h3{color:#FFD700;margin:0 0 10px;font-size:16px}
+.inputs label{font-size:13px;color:#ccc}
+.inputs input{width:100%;padding:11px;margin:5px 0 12px;background:#222;border:1px solid #333;color:#fff;border-radius:8px;box-sizing:border-box}
+#resultat{margin:15px;background:#111;border:1px solid #FFD700;border-radius:12px;padding:15px;display:none;white-space:pre-wrap;font-size:14px;line-height:1.6}
+.models{display:flex;gap:10px;overflow-x:auto;padding:0 15px 15px}
+.model{min-width:130px;background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:12px;text-align:center;font-size:13px}
+.model b{color:#FFD700}
+.menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #FFD700}
+.menu span{font-size:13px;color:#FFD700}
+</style>
+</head>
+<body>
+
+<div class="top">
+<h1>EA COUTURE</h1>
+<p>Coupe comme un Pro. Crée comme un Roi.</p>
+</div>
+
+<div class="search">
+<input id="idee" placeholder="Décris ton modèle ou mets une photo...">
+<button onclick="document.getElementById('photo').click()">📸</button>
+</div>
+<input type="file" id="photo" accept="image/*" hidden onchange="lirePhoto(this)">
+
+<div class="card">
+<h2>📸 1. PHOTO → COUPE</h2>
+<p>Tu as vu un modèle ? Mets la photo, je te donne la coupe</p>
+<button class="btn" onclick="document.getElementById('photo').click()">CHOISIR UNE PHOTO</button>
+</div>
+
+<div class="card">
+<h2>✨ 2. DEMANDE UN MODÈLE</h2>
+<p>Dis-moi ce que tu veux, je te dessine 3 modèles rares</p>
+<button class="btn" onclick="demanderModele()">DEMANDER UN MODÈLE</button>
+</div>
+
+<div class="card">
+<h2>💬 3. DÉCRIS TON IDÉE</h2>
+<p>Décris ton idée, je te dessine le modèle + la coupe</p>
+<button class="btn" onclick="demanderModele()">DÉCRIRE MON IDÉE</button>
+</div>
+
+<div class="inputs">
+<h3>📏 MESURES DU CLIENT (en cm)</h3>
+<label>Poitrine</label><input id="poitrine" type="number" placeholder="Ex: 98">
+<label>Taille</label><input id="taille" type="number" placeholder="Ex: 82">
+<label>Hanches</label><input id="hanches" type="number" placeholder="Ex: 105">
+<label>Longueur totale</label><input id="longueur" type="number" placeholder="Ex: 150">
+</div>
+
+<div style="padding:0 15px"><h3 style="color:#FFD700">🔥 MODÈLES RARES DE LA SEMAINE</h3></div>
+<div class="models">
+<div class="model"><b>Robe Sirène</b><br>Dos Ouvert</div>
+<div class="model"><b>Grand Boubou</b><br>Royal</div>
+<div class="model"><b>Robe Boule</b><br>Pagne</div>
+<div class="model"><b>Veste Sénégalaise</b><br>Moderne</div>
+<div class="model"><b>Famille Matching</b><br>Même Pagne</div>
+</div>
+
+<div id="resultat"></div>
+<div style="height:70px"></div>
+
+<div class="menu"><span>🏠 Accueil</span><span>✂️ Mes Coupes</span><span>📏 Mesures</span><span>👤 Profil</span></div>
+
+<script>
+let photoBase64 = "";
+function lirePhoto(input){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    photoBase64 = e.target.result.split(',')[1];
+    alert("Photo chargée ! Maintenant appuie sur ANALYSER LA PHOTO en bas.");
+    document.getElementById('resultat').style.display='block';
+    document.getElementById('resultat').innerText = "✅ Photo prête. Remplis les mesures et appuie sur ANALYSER.";
+    // On ajoute le bouton analyser
+    let btn = document.getElementById('btnAnalyser');
+    if(!btn){
+      btn = document.createElement('button');
+      btn.id='btnAnalyser'; btn.className='btn'; btn.innerText='ANALYSER LA PHOTO AVEC GEMINI';
+      btn.onclick = analyser;
+      document.getElementById('resultat').after(btn);
+    }
+  };
+  reader.readAsDataURL(file);
+}
+function demanderModele(){
+  const idee = document.getElementById('idee').value;
+  if(!idee){ alert("Écris ton idée d'abord en haut, ex: Robe sirène pagne dos ouvert"); return; }
+  analyser();
+}
+async function analyser(){
+  const resDiv = document.getElementById('resultat');
+  resDiv.style.display='block';
+  resDiv.innerText = "⏳ Gemini analyse... Attends 5 secondes...";
+  const data = {
+    photoBase64: photoBase64,
+    idee: document.getElementById('idee').value,
+    poitrine: document.getElementById('poitrine').value,
+    taille: document.getElementById('taille').value,
+    hanches: document.getElementById('hanches').value,
+    longueur: document.getElementById('longueur').value
+  };
+  try{
+    // ICI ON METTRA L'ADRESSE DE TON SERVEUR RENDER PLUS TARD
+    const reponse = await fetch('https://ton-serveur-render.onrender.com/analyser-photo', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(data)
+    });
+    const coupe = await reponse.json();
+    resDiv.innerText = "MODÈLE: " + coupe.nom_modele + "\n\nTISSU: " + coupe.tissu_conseille + "\nTISSU À ACHETER: " + coupe.metrage_tissu + "\n\n✂️ PIÈCES À COUPER:\n" + coupe.pieces_a_couper.map(p=>"- "+p.nom+" : "+p.longueur_cm+"cm x "+p.largeur_cm+"cm - "+p.instructions).join("\n");
+  }catch(e){
+    resDiv.innerText = "⚠️ Serveur Render pas encore branché.\n\nTon écran marche déjà. Il reste juste à brancher le serveur Render pour que Gemini réponde.\n\nDis à ton assistant : C'EST FAIT INDEX, ENVOIE SERVER.JS";
+  }
+}
+</script>
+</body>
+</html>
