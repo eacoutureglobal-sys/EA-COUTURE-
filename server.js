@@ -1,15 +1,21 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 const app = express();
 
 app.use(cors());
 app.use(express.json({ limit: '15mb' }));
+app.use(express.static(__dirname));
 
-// La clé est cachée dans Render, jamais dans le code
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
-// Pour que Render sache que l'appli marche
+// Page d'accueil = notre design index.html
 app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+// Pour tester que le serveur marche
+app.get('/api', (req, res) => {
   res.send('EA COUTURE Serveur OK - Pret pour Gemini');
 });
 
