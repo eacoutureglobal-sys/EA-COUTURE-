@@ -49,8 +49,8 @@ app.post('/analyser-photo', async (req, res) => {
       parts.push({ inline_data: { mime_type: "image/jpeg", data: photoBase64 } });
     }
 
-    // On essaie 2 modeles, si le 1er echoue on prend le 2eme
-    const modeles = ["gemini-2.0-flash", "gemini-1.5-flash"];
+    // NOUVEAUX MODELES 2026 - les anciens 1.5 sont morts
+    const modeles = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite"];
     let derniereErreur = "";
 
     for (const modele of modeles) {
