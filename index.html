@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EA COUTURE - Coupe comme un Pro</title>
 <style>
-body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif}
-.top{padding:18px;text-align:center;border-bottom:2px solid #FFD700}
+body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;padding-bottom:70px}
+.top{padding:18px;text-align:center;border-bottom:2px solid #FFD700;position:sticky;top:0;background:#000;z-index:10}
 .top h1{color:#FFD700;margin:0;font-size:28px;letter-spacing:2px}
 .top p{color:#ccc;margin:5px 0 0;font-size:13px}
 .search{margin:15px;background:#1a1a1a;border:1px solid #FFD700;border-radius:12px;padding:12px;display:flex;gap:8px}
@@ -21,20 +21,31 @@ body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif}
 .inputs h3{color:#FFD700;margin:0 0 10px;font-size:16px}
 .inputs label{font-size:13px;color:#ccc}
 .inputs input{width:100%;padding:11px;margin:5px 0 12px;background:#222;border:1px solid #333;color:#fff;border-radius:8px;box-sizing:border-box}
-#resultat{margin:15px;background:#111;border:1px solid #FFD700;border-radius:12px;padding:15px;display:none;white-space:pre-wrap;font-size:14px;line-height:1.6}
+#resultat{margin:15px;background:#111;border:1px solid #FFD700;border-radius:12px;padding:15px;display:none}
 .models{display:flex;gap:10px;overflow-x:auto;padding:0 15px 15px}
 .model{min-width:130px;background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:12px;text-align:center;font-size:13px;cursor:pointer}
 .model b{color:#FFD700}
-.menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #FFD700}
+.menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #FFD700;z-index:20}
 .menu span{font-size:13px;color:#FFD700}
+/* NOUVEAU - PATRON VISUEL */
+.robe-visuel{text-align:center;background:#fff;color:#000;border-radius:12px;padding:15px;margin-bottom:15px}
+.robe-visuel .emoji{font-size:90px;line-height:1}
+.robe-visuel h3{margin:8px 0 4px;color:#000;font-size:18px}
+.robe-visuel p{margin:0;color:#555;font-size:13px}
+.piece-card{background:#fff;color:#000;border-radius:12px;padding:12px;margin:12px 0;display:flex;gap:12px;align-items:center}
+.piece-dessin{flex-shrink:0;border:2px dashed #000;background:#FFF8DC;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;min-width:90px;min-height:110px;border-radius:4px}
+.piece-dessin b{font-size:12px;line-height:1.2}
+.piece-dessin span{font-size:11px;color:#666}
+.piece-info{flex:1}
+.piece-info b{font-size:15px;color:#000}
+.piece-info p{font-size:12px;color:#444;margin:4px 0;line-height:1.4}
+.badge{display:inline-block;background:#FFD700;color:#000;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:20px;margin-top:4px}
+.tissu-box{background:#FFD700;color:#000;border-radius:10px;padding:10px;text-align:center;font-weight:bold;margin:10px 0}
 </style>
 </head>
 <body>
 
-<div class="top">
-<h1>EA COUTURE</h1>
-<p>Coupe comme un Pro. Crée comme un Roi.</p>
-</div>
+<div class="top"><h1>EA COUTURE</h1><p>Coupe comme un Pro. Crée comme un Roi.</p></div>
 
 <div class="search">
 <input id="idee" placeholder="Ex: Robe sirène pagne dos ouvert" value="Robe sirène pagne dos ouvert">
@@ -42,24 +53,10 @@ body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif}
 </div>
 <input type="file" id="photo" accept="image/*" hidden onchange="lirePhoto(this)">
 <div id="photoInfo" style="text-align:center;color:#FFD700;font-size:13px;display:none">✅ Photo chargée</div>
+<div id="photoPreview" style="text-align:center;margin:10px;display:none"><img id="imgPreview" style="width:120px;height:160px;object-fit:cover;border-radius:12px;border:2px solid #FFD700"></div>
 
-<div class="card">
-<h2>📸 1. PHOTO → COUPE</h2>
-<p>Tu as vu un modèle ? Mets la photo, je te donne la coupe</p>
-<button class="btn" onclick="document.getElementById('photo').click()">CHOISIR UNE PHOTO</button>
-</div>
-
-<div class="card">
-<h2>✨ 2. DEMANDE UN MODÈLE</h2>
-<p>Dis-moi ce que tu veux, je te dessine la coupe</p>
-<button class="btn" onclick="analyser()">DEMANDER UN MODÈLE</button>
-</div>
-
-<div class="card">
-<h2>💬 3. DÉCRIS TON IDÉE</h2>
-<p>Écris ton idée en haut, puis appuie ici</p>
-<button class="btn" onclick="analyser()">DÉCRIRE MON IDÉE</button>
-</div>
+<div class="card"><h2>📸 1. PHOTO → COUPE</h2><p>Tu as vu un modèle ? Mets la photo, je te donne la coupe + le dessin</p><button class="btn" onclick="document.getElementById('photo').click()">CHOISIR UNE PHOTO</button></div>
+<div class="card"><h2>✨ 2. DEMANDE UN MODÈLE</h2><p>Dis-moi ce que tu veux, je te dessine la coupe</p><button class="btn" onclick="analyser()">DEMANDER UN MODÈLE</button></div>
 
 <div class="inputs">
 <h3>📏 MESURES DU CLIENT (en cm)</h3>
@@ -67,67 +64,89 @@ body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif}
 <label>Taille</label><input id="taille" type="number" value="82">
 <label>Hanches</label><input id="hanches" type="number" value="105">
 <label>Longueur totale</label><input id="longueur" type="number" value="150">
-<button class="btn2" onclick="analyser()">🔥 ANALYSER ET ME DONNER LA COUPE</button>
+<button class="btn2" onclick="analyser()">🔥 ANALYSER ET ME DONNER LA COUPE + DESSIN</button>
 </div>
 
 <div style="padding:0 15px"><h3 style="color:#FFD700">🔥 MODÈLES RARES - CLIQUE POUR TESTER</h3></div>
 <div class="models">
-<div class="model" onclick="choisirModele('Robe Sirène Pagne Dos Ouvert')"><b>Robe Sirène</b><br>Dos Ouvert</div>
-<div class="model" onclick="choisirModele('Grand Boubou Royal Bazin')"><b>Grand Boubou</b><br>Royal</div>
-<div class="model" onclick="choisirModele('Robe Boule Pagne Wax')"><b>Robe Boule</b><br>Pagne</div>
-<div class="model" onclick="choisirModele('Veste Sénégalaise Moderne')"><b>Veste Sénégalaise</b><br>Moderne</div>
+<div class="model" onclick="choisirModele('Robe Sirène Pagne Dos Ouvert')"><div style="font-size:35px">👗</div><b>Robe Sirène</b><br>Dos Ouvert</div>
+<div class="model" onclick="choisirModele('Grand Boubou Royal Bazin')"><div style="font-size:35px">👘</div><b>Grand Boubou</b><br>Royal</div>
+<div class="model" onclick="choisirModele('Robe Boule Pagne Wax')"><div style="font-size:35px">💃</div><b>Robe Boule</b><br>Pagne</div>
+<div class="model" onclick="choisirModele('Veste Sénégalaise Moderne')"><div style="font-size:35px">🧥</div><b>Veste Sénégalaise</b><br>Moderne</div>
 </div>
 
 <div id="resultat"></div>
-<div style="height:70px"></div>
 <div class="menu"><span>🏠 Accueil</span><span>✂️ Mes Coupes</span><span>📏 Mesures</span><span>👤 Profil</span></div>
 
 <script>
 let photoBase64 = "";
-function choisirModele(nom){
-  document.getElementById('idee').value = nom;
-  analyser();
-}
+let photoURL = "";
+function choisirModele(nom){ document.getElementById('idee').value = nom; analyser(); }
 function lirePhoto(input){
-  const file = input.files[0];
-  if(!file) return;
+  const file = input.files[0]; if(!file) return;
+  photoURL = URL.createObjectURL(file);
+  document.getElementById('imgPreview').src = photoURL;
+  document.getElementById('photoPreview').style.display='block';
   const reader = new FileReader();
   reader.onload = function(e){
     photoBase64 = e.target.result.split(',')[1];
     document.getElementById('photoInfo').style.display='block';
-    document.getElementById('photoInfo').innerText = "✅ Photo chargée : " + file.name;
-    const resDiv = document.getElementById('resultat');
-    resDiv.style.display='block';
-    resDiv.innerText = "✅ Photo prête. Appuie maintenant sur ANALYSER ET ME DONNER LA COUPE.";
+    document.getElementById('photoInfo').innerText = "✅ Photo chargée : " + file.name + " - Appuie sur ANALYSER";
   };
   reader.readAsDataURL(file);
+}
+// Choisir l'emoji de la robe selon le nom
+function emojiPourModele(nom){
+  nom = (nom||"").toLowerCase();
+  if(nom.includes("boubou")||nom.includes("kaftan")||nom.includes("agbada")) return "👘";
+  if(nom.includes("veste")||nom.includes("costume")) return "🧥";
+  if(nom.includes("boule")) return "💃";
+  if(nom.includes("kaba")) return "👚";
+  return "👗";
+}
+// Dessin de chaque pièce : rectangle proportionnel aux vraies mesures
+function dessinPiece(piece){
+  const long = piece.longueur_cm || 100;
+  const larg = piece.largeur_cm || 50;
+  // On réduit pour que ça rentre dans l'écran : max 90px de large, max 130px de haut
+  let w = Math.max(45, Math.min(95, larg * 1.4));
+  let h = Math.max(70, Math.min(135, long * 0.85));
+  let forme = "✂️";
+  if(piece.nom.toLowerCase().includes("manche")) forme = "🦵";
+  if(piece.nom.toLowerCase().includes("traine")||piece.nom.toLowerCase().includes("godet")) forme = "📐";
+  if(piece.nom.toLowerCase().includes("dentelle")) forme = "✨";
+  return `<div class="piece-dessin" style="width:${w}px;height:${h}px"><div style="font-size:22px">${forme}</div><b>${piece.nom}</b><span>${long} cm<br>x ${larg} cm</span></div>`;
 }
 async function analyser(){
   const resDiv = document.getElementById('resultat');
   resDiv.style.display='block';
-  resDiv.innerText = "⏳ Gemini analyse... Attends 10 secondes, ne touche à rien... (Si Render dormait, il se réveille)";
-  const data = {
-    photoBase64: photoBase64,
-    idee: document.getElementById('idee').value,
-    poitrine: document.getElementById('poitrine').value,
-    taille: document.getElementById('taille').value,
-    hanches: document.getElementById('hanches').value,
-    longueur: document.getElementById('longueur').value
-  };
+  resDiv.innerHTML = "⏳ Gemini dessine ta coupe... Attends 20 secondes, ne touche à rien...";
+  const data = { photoBase64, idee: document.getElementById('idee').value, poitrine: document.getElementById('poitrine').value, taille: document.getElementById('taille').value, hanches: document.getElementById('hanches').value, longueur: document.getElementById('longueur').value };
   try{
-    const reponse = await fetch('https://ea-couture.onrender.com/analyser-photo', {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body: JSON.stringify(data)
-    });
+    const reponse = await fetch('https://ea-couture.onrender.com/analyser-photo', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) });
     const coupe = await reponse.json();
-    if(coupe.error){
-      resDiv.innerText = "❌ ERREUR DU SERVEUR :\n\n" + coupe.error + "\n\nFais une capture et envoie-la à ton assistant.";
-      return;
-    }
-    resDiv.innerText = "✅ MODÈLE: " + coupe.nom_modele + "\n\n" + (coupe.description||"") + "\n\n🧵 TISSU: " + coupe.tissu_conseille + "\n📏 TISSU À ACHETER: " + coupe.metrage_tissu + "\n\n✂️ PIÈCES À COUPER:\n" + coupe.pieces_a_couper.map(p=>"- "+p.nom+" : "+p.longueur_cm+"cm x "+p.largeur_cm+"cm - "+p.instructions).join("\n");
+    if(coupe.error){ resDiv.innerHTML = "❌ ERREUR :<br>" + coupe.error; return; }
+
+    let html = "";
+    // 1. VISUEL ROBE EN HAUT
+    html += `<div class="robe-visuel"><div class="emoji">${emojiPourModele(coupe.nom_modele)}</div><h3>${coupe.nom_modele}</h3><p>${coupe.description||""}</p>`;
+    if(photoURL) html += `<p style="margin-top:8px"><b>📸 Ta photo de référence :</b><br><img src="${photoURL}" style="width:110px;height:140px;object-fit:cover;border-radius:10px;margin-top:6px;border:2px solid #FFD700"></p>`;
+    html += `</div>`;
+    html += `<div class="tissu-box">🧵 TISSU : ${coupe.tissu_conseille} <br>📏 À ACHETER : ${coupe.metrage_tissu}</div>`;
+    html += `<h3 style="color:#FFD700;margin:15px 0 5px">✂️ PATRON - PIÈCES À COUPER SUR LE TISSU :</h3><p style="font-size:12px;color:#ccc;margin:0">Chaque rectangle = une pièce à découper, à la vraie taille proportionnelle. Marge 2cm déjà incluse.</p>`;
+
+    // 2. CHAQUE PIECE = UN DESSIN
+    coupe.pieces_a_couper.forEach((p, i) => {
+      html += `<div class="piece-card">${dessinPiece(p)}<div class="piece-info"><b>${i+1}. ${p.nom}</b><p>${p.instructions}</p><span class="badge">📐 ${p.longueur_cm} cm LONGUEUR × ${p.largeur_cm} cm LARGEUR</span><br><span class="badge" style="background:#000;color:#FFD700">✂️ Couper sur tissu : voir dessin à gauche</span></div></div>`;
+    });
+
+    html += `<div style="background:#1a1a1a;border:1px dashed #FFD700;border-radius:10px;padding:12px;margin-top:15px;font-size:13px;line-height:1.6">💡 <b>COMMENT COUPER :</b><br>1. Plie ton pagne en 2<br>2. Pose chaque rectangle dessus avec une craie<br>3. Découpe en suivant les pointillés<br>4. Tu as déjà 2cm de marge pour coudre, ne rajoute plus.</div>`;
+    html += `<button class="btn" onclick="window.print()">🖨️ IMPRIMER CE PATRON</button>`;
+
+    resDiv.innerHTML = html;
+    window.scrollTo({top: resDiv.offsetTop - 80, behavior:'smooth'});
   }catch(e){
-    resDiv.innerText = "⚠️ Erreur de connexion. Render dormait peut-être. Attends 30 secondes et rappuie sur ANALYSER. Erreur: " + e.message;
+    resDiv.innerText = "⚠️ Erreur de connexion. Attends 30 sec et rappuie. " + e.message;
   }
 }
 </script>
