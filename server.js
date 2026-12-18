@@ -49,8 +49,8 @@ app.post('/analyser-photo', async (req, res) => {
       parts.push({ inline_data: { mime_type: "image/jpeg", data: photoBase64 } });
     }
 
-    // NOUVEAUX MODELES 2026 - les anciens 1.5 sont morts
-    const modeles = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite"];
+    // NOUVEAUX MODELES 2026 POUR LES NOUVEAUX COMPTES - 3.5 en premier
+    const modeles = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3-flash", "gemini-2.5-flash"];
     let derniereErreur = "";
 
     for (const modele of modeles) {
